@@ -1,8 +1,9 @@
----
+```
 layout: post
 title: "Web前端 JavaScript 深入浅出"
----
-# JavaScript 深入浅出
+```
+
+## JavaScript 深入浅出
 
 <hr />
 
@@ -62,7 +63,7 @@ title: "Web前端 JavaScript 深入浅出"
 
       ​
 
-### a==b 
+### a==b
 
 **当类型相同** ,同===
 
@@ -187,7 +188,7 @@ instanceof
 <body>
     <script type="text/javascript">   
         /*
-         * param1 Array 
+         * param1 Array
          * param2 Array
          * return true or false
          */
@@ -203,7 +204,7 @@ instanceof
                     }
                 }
             }
-            if (flag) { 
+            if (flag) {
                 return true;
             }
             return false;
@@ -774,7 +775,7 @@ get/set与原型链
 ```
 function foo() {}
 
-Object.defineProperty(foo.prototype, 'z', 
+Object.defineProperty(foo.prototype, 'z',
     {get : function(){return 1;}});
 
 var obj = new foo();
@@ -783,7 +784,7 @@ obj.z; // 1
 obj.z = 10;
 obj.z; // still 1
 
-Object.defineProperty(obj, 'z', 
+Object.defineProperty(obj, 'z',
 {value : 100, configurable: true});
 obj.z; // 100;
 delete obj.z;
@@ -998,7 +999,7 @@ JSON.stringify(obj); // "{"a":null,"b":null,"c":"2015-01-20T14:15:43.910Z"}"
 
 obj = JSON.parse('{"x" : 1}');
 obj.x; // 1
-	
+
 ```
 
 
@@ -1043,7 +1044,7 @@ JSON.stringify(obj); // "{"x":1,"y":2,"o":3}"
 >
 > •对象方法
 >
-> 
+>
 
 
 
@@ -1086,7 +1087,7 @@ var commasArr2 = [,,]; // undefined * 2
 创建数组-new Array
 
 ```
-var arr = new Array(); 
+var arr = new Array();
 var arrWithLength = new Array(100); // undefined * 100
 var arrLikesLiteral = new Array(true, false, null, 1, 2, "hi");
 // 等价于[true, false, null, 1, 2, "hi"];
@@ -1536,9 +1537,9 @@ Array.prototype.join.call(str, "_");
 函数声明
 
 ```
-function add (a, b) { 
-	a = +a; 
-	b = +b; 
+function add (a, b) {
+	a = +a;
+	b = +b;
 	if (isNaN(a) || isNaN(b)) { 	return;
     }
     return a + b;  
@@ -1557,12 +1558,12 @@ function add (a, b) {
 // IEF(Immediately Executed Function)   经常用
     (function() {      
     // do sth  
-    })(); 
+    })();
 
 // first-class function   很少用
     return function() {     
     // do sth  
-    }; 
+    };
 
 // NFE (Named Function Expression)   很少用,递归的时候会用到
     var add = function foo (a, b) {     
@@ -1603,7 +1604,7 @@ function add(a,b){
   // 递归调用  
 
   var func = function nfe() {
-  /** do sth.**/ 
+  /** do sth.**/
   nfe();
   }
 ```
@@ -1613,7 +1614,7 @@ function add(a,b){
 ### Function构造器
 ```
 var func = new Function('a', 'b', 'console.log(a + b);');  
-func(1, 2);  // 3 
+func(1, 2);  // 3
 var func = Function('a', 'b', 'console.log(a + b);');  
 func(1, 2);  // 3
 
@@ -1649,7 +1650,7 @@ var globalVal='global';
 
   ```
       function  f1(){      
-          return  this;   
+          return  this;  
           }  
       f1()  ===  window;  //  true,  global  object
 
@@ -1668,7 +1669,7 @@ var globalVal='global';
         f:  function()  {
              return  this.prop;
           }
-    }; 
+    };
    console.log(o.f());  //  logs  37
 
     var  o  =  {prop:  37};  
@@ -1686,13 +1687,13 @@ var globalVal='global';
 
   ```
     var o = {
-       f:function(){ 
-          return this.a + this.b; 
+       f:function(){
+          return this.a + this.b;
         }
       };  
       var p = Object.create(o);  
       p.a = 1;  
-      p.b = 4; 
+      p.b = 4;
 
       console.log(p.f()); // 5
 
@@ -1703,7 +1704,7 @@ var globalVal='global';
 ```javascript
   function modulus(){
      return Math.sqrt(this.re * this.re + this.im * this.im);
-       } 
+       }
 
   var o = {
      re: 1,
@@ -1711,10 +1712,10 @@ var globalVal='global';
      get phase(){
           return Math.atan2(this.im, this.re);
       }  
-  }; 
+  };
 
   Object.defineProperty(o, 'modulus', {
-       get: modulus, enumerable:true, configurable:true}); 
+       get: modulus, enumerable:true, configurable:true});
 
   console.log(o.phase, o.modulus); // logs -0.78 1.4142
 ```
@@ -1731,12 +1732,12 @@ var globalVal='global';
 
     function  C2(){
           this.a  =  37;
-          return  {a  :  38}; 
+          return  {a  :  38};
     }  
 
      /*当我们使用new(作为构造器)来创建对象的时候,
         这时this会指向一个空的对象,这个空对象的原型会指向是Myclass.porotary
-        this会指向MyClass.porototype的空对象 
+        this会指向MyClass.porototype的空对象
         但是当有返回值时,如果返回的是个对象的话,那么会把对象作为返回值,所以这里o.a =38,这里的o的this指向返回的对象{a:38},所以o.a=38
     */
     o  =  new  C2();
@@ -1745,7 +1746,7 @@ var globalVal='global';
 
 
 
-- call/apply方法与this 
+- call/apply方法与this
 
   ```
   function  add(c,  d){
@@ -1812,7 +1813,7 @@ function foo(x,y){
   console.log(x,y,this);
 }
 
-foo.apply(null); // undefined, undefined, null 
+foo.apply(null); // undefined, undefined, null
 foo.apply(undefined); // undefined, undefined, undefined
 ```
 
@@ -1821,7 +1822,7 @@ foo.apply(undefined); // undefined, undefined, undefined
 bind方法
 
 ```javascript
-	
+
     this.x=9;
     var module={
         x:81,
@@ -1979,7 +1980,7 @@ export.converter;//undefined
 
 ### 闭包的概念
 
-在计算机科学中，闭包（也称词法闭包或函数闭包）是指一个函数或函数的引用，与一个引用环境绑定在一起。这 个引用环境是一个存储该函数每个非局部变量（也叫自由变量）的表。 
+在计算机科学中，闭包（也称词法闭包或函数闭包）是指一个函数或函数的引用，与一个引用环境绑定在一起。这 个引用环境是一个存储该函数每个非局部变量（也叫自由变量）的表。
 闭包，不同于一般的函数，它允许一个函数在立即词法作用域外调用时，仍可访问非本地变量。  
 
 
@@ -2014,7 +2015,7 @@ var a = 10;                   //全局
      var b = 20;              //函数
   })();  
   console.log(a);             // 10   
-  console.log(b);             // error, b in not defined 
+  console.log(b);             // error, b in not defined
 
   for (var item in {a : 1, b : 2}) {
        console.log(item);  

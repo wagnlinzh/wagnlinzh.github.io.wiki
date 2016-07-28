@@ -1,7 +1,6 @@
----
-layout: post
-title: "CSS：网页布局基础"
----
+
+## title: "CSS：网页布局基础"
+
 
 
 
@@ -432,7 +431,7 @@ demo 无已定位祖先元素
           .box1{
               background: red;
               height: 400px;
-    
+
           }
           .box2{
               background: rgba(0, 128, 0, 0.26);
@@ -453,15 +452,15 @@ demo 无已定位祖先元素
       </style>
       <body>
       <div class="box1">box1</div>
-    
+
       <div class="box">
           <div class="box2">box2</div>
       </div>
-    
+
       <div class="box3">box3</div>
         </body>
       </html>
-    
+
     ​```
 
 
@@ -485,7 +484,7 @@ demo2 有已定位祖先元素
 	.box1{
 		background: red;
 		height: 400px;
-		
+
 	}
 	.box2{
 		background: rgba(0, 128, 0, 0.26);
@@ -540,7 +539,7 @@ demo3 依然是有已定位祖先元素,但是有多个的情况
 	.box1{
 		background: red;
 		height: 400px;
-		
+
 	}
 	.box2{
 		background: rgba(0, 128, 0, 0.26);
@@ -922,7 +921,7 @@ absolute与fixed的相同点
 ```
 absolute与fixed的区别
 
-偏移参照基准 
+偏移参照基准
 
 		absolute
 			- 无已定位祖先元素，以<html>为 偏移参照基准
@@ -945,7 +944,7 @@ absolute与fixed的区别
 ```
 absolute与fixed的区别
 
-表现形式（产生滚动条时） 
+表现形式（产生滚动条时）
     absolute  
         位置会随滚动条变化
 

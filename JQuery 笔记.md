@@ -1,9 +1,10 @@
----
+```
 layout: post
 title:  "JQuery 笔记"
----
+```
 
-###**JQuery 笔记**
+
+## **JQuery 笔记**
 
 jQuery 对象就是通过jQuery包装DOM对象后产生的对象。
 jQuery对象是jQuery独有的，如果一个对象是jQuery对象，那么久可以使用jQuery里的方法。

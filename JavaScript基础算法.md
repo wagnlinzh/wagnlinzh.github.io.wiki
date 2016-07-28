@@ -1,11 +1,11 @@
----
+```
 layout: post
 title: "JavaScript 基础算法"
----
+```
 
 
 
-### JavaScript 基础算法
+## JavaScript 基础算法
 
 
 

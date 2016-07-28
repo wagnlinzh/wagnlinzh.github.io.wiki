@@ -1,24 +1,13 @@
----
-layout: post
-title:  "算法：BinarySearch和FibSearch"
----
-
-
-
-
-
-
 
 ## 算法：BinarySearch  和 FibSearch
 
-<hr/>
 
-``` 
-​``` c++
-binarySearch(int[] A,int e,int lo,int hi){
-  while(lo<hi){
-  	int mid=(lo+hi)/2;
-    if(e<A[mid])
+
+​```c++
+  binarySearch(int[] A,int e,int lo,int hi){
+    while(lo<hi){
+  	   int mid=(lo+hi)/2;
+      if(e<A[mid])
       hi=mid;
     else if(A[mid]<e)
       lo=mid+1;
@@ -29,7 +18,6 @@ binarySearch(int[] A,int e,int lo,int hi){
 }//code end
 
 ​```
-```
 
 以上是简单的二分查找，对于有序数列，我们常用的是二分查找对其进行遍历，查找到相应所需要的元素的位置。当元素不存在时，返回-1.
 
@@ -37,7 +25,7 @@ binarySearch(int[] A,int e,int lo,int hi){
 
 这就是最好的了吗？不是，还有比二分查找更好的算法FibSearch。
 
-``` 
+```
 ​``` C++
 int fibSearch(int[] A,int e,int lo,int hi){
   Fib fib(hi-lo);
@@ -104,7 +92,7 @@ tips，fibonacci数列千万不要使用递归来构造。 :)
 
    >    ```c++
    >
-   >    ( e < A[mid] ) ? high = mid : low = mid; 
+   >    ( e < A[mid] ) ? high = mid : low = mid;
    >
    >    ```
    >
@@ -141,11 +129,11 @@ tips，fibonacci数列千万不要使用递归来构造。 :)
 
    这几天闲着无聊，感觉什么都不做太浪费宝贵的人生了，于是我就把数据结构重新遍历了一边，个人观点，二分查找，基本上串连了整个数据结构的内容。类似一根穿针线，在整个数据结构中，时隐时现，重最初的向量的二分查找，到后面树的查找，再到BST(二叉平衡树)的查找算法，再到B-Tree，虽然拓扑结构和逻辑结构上有些不同，但是吧，说实话其实思路倒还真是——起码我觉得——差不多。具体的思路缕析慢慢来，先补另外几篇……
 
-   ​	
+   ​
 
-​	
+​
 
-​	
+​
 
 
 
@@ -157,6 +145,3 @@ tips，fibonacci数列千万不要使用递归来构造。 :)
 
 
 by wanglinzhizhi
-
-
-

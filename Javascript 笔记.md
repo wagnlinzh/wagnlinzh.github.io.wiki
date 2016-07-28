@@ -1,9 +1,9 @@
----
+```
 layout: post
 title:  "JavaScript 笔记"
----
+```
 
-###**JavaScript 笔记**
+## **JavaScript 笔记**
 
 
 

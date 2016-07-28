@@ -1,7 +1,7 @@
----
+```
 layout: post
 title: "Web前端 JavaScript Notes [字符串|数组|DOM操作]"
----
+```
 
 
 

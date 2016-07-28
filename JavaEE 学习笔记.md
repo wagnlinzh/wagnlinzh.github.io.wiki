@@ -1,7 +1,7 @@
----
+```
 layout: post
 title:  "JavaEE 学习笔记"
----
+```
 
 ## **JavaEE 学习笔记**
 

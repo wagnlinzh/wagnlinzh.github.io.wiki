@@ -1,12 +1,8 @@
----
-layout: post
-title: "Grunt 入门"
----
 
 
-### Grunt 入门
+## Grunt 入门
 
-> todo 简介 + 基本安装及使用技巧 + 个人心得 + 参考资料 + 填坑 
+> todo 简介 + 基本安装及使用技巧 + 个人心得 + 参考资料 + 填坑
 
 
 我觉得[孙宇辉](http://sunyuhui.com)同学的关于grunt的那几篇博文写得很好，这里作为参考资料并进行了多处引用(但也进行了大量的修改)：
@@ -43,7 +39,7 @@ done!
 查询node的版本号，nom的版本号：
 
     node -v //查node的版本号，在终端（控制台）中输入
-    
+
     npm -v //查npm的版本号：
 
 
@@ -170,7 +166,7 @@ package.json 中已经写好了devDependencies
                 }
             }
         });
-    
+
         grunt.loadNpmTasks("grunt-contrib-uglify");
         grunt.registerTask("defalut",['uglify']);
     }

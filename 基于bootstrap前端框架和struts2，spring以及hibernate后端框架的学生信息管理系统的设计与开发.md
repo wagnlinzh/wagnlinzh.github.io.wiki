@@ -1,17 +1,5 @@
----
-layout: post
-title: "基于bootstrap前端框架和struts2,spring以及hibernate后端框架的学生信息管理系统的设计与开发"
----
 
-
-
-
-
-
-
-### 基于bootstrap前端框架和struts2,spring以及
-
-### hibernate后端框架的学生信息管理系统的设计与开发
+## 基于bootstrap前端框架和struts2,spring以及 hibernate后端框架的学生信息管理系统的设计与开发
 
 
 
@@ -207,7 +195,7 @@ Compare with the accomplishment about thesystem in front, the last part mainly f
 
 另外，本论文的设计书写顺序并未像软件工程中的瀑布模型那样进行，而是按照上述途中的体系结构那样从Struts2层的设计实现，然后完成Service的设计实现，进而完成DAO层持久层 设计实现过程，最后整合Spring框架的过程，最终完成整个系统的实现。其中以Struts2，Hibernate，Spring每个框架的植入过程为章节进行详解。
 
-![](/img/2.1.png)
+![](img/2.1.png)
 
 图2.1    四层结构
 
@@ -255,7 +243,7 @@ Java Web应用的结构经历了Model1 和Model2 两个时代。
 
 Model2已经是基于MVC架构模式的设计模式。Struts2的架构中，前端的Controller是由Servlet来担当的，Serlvet把用户的request，通过逻辑控制，把用户的请求传递给后端的JavaBean，由JavaBean来完成实际的业务逻辑的相关事务。最后，转发到响应的JSP页面处理显示逻辑处理之后的结果。其具体的实现方法参见图3.1。
 
-![](/img/3.1.png)
+![](img/3.1.png)
 
 图3.1    Model2 的流程
 
@@ -275,7 +263,7 @@ MVC思想是将一个系统分解成三个不同的层次：View（视图）、M
 
 起初，MVC模式是针对相同的数据需要不同显示的应用而设计的，其整体的效果参见图3.2所示。
 
-![](/img/3.1.png)
+![](img/3.1.png)
 
 图3.2    MVC模型
 
@@ -349,7 +337,7 @@ MVC思想也随着时代的变化在不断发展。随着Web热潮，MVC思想�
 
 在这种变化中，通过添加业务逻辑层这个中间层，解耦了应用程序的前端和后端，而且把业务逻辑放在了中间的业务逻辑层。这样能很好的满足在变化和维护的稳定性之间寻求平衡。这正好又一次佐证了计算机的那句至理名言“一切问题都可以通过增加中间层来解决”。但随着项目的不断膨胀，用户量级的不断增长，对应的数据库成了性能瓶颈，到了需要进行数据库移植的时候，三层结构虽然相对于两层结构有很大的改善，可是数据库层和业务逻辑层之间需要改变的东西还是有很多，而且也很繁琐。于是四层结构就应运而出，参见图3.3所示。
 
-![](/img/3.3.png)
+![](img/3.3.png)
 
 图3.3  三层结构到四层结构的演化
 
@@ -451,7 +439,7 @@ Struts的核心Filter，在Struts2启动之后，然后再被Struts2启动。Str
 
 Spring容器初始化之后， Spring容器中的Bean被Struts2的Action访问有两张方式。可以通过自动装配策略，也可以手动装配。这两种装配方式各有各的优缺点。前者简单方便缺点是不易维护，易读性很差。后者易读性好，但是配置相对繁琐一些。
 
-![](/img/3.4.png)
+![](img/3.4.png)
 
 图3.4  控制器处理的顺序图
 
@@ -502,27 +490,27 @@ Spring容器初始化之后， Spring容器中的Bean被Struts2的Action访问�
 
 这两种方式均可以，但是显然更推荐使用JavaScript来进行输入验证，考虑性能的原因，原因具体说来是，使用Struts2 方法 的验证，即便对于基本的输入验证都需要先走一遍服务器来检查用户输入的是否匹配，若不匹配再返回给用户端错误提示，而这里的这次服务器请求是多余的，而且是无效的，属于对资源的浪费。而通过JavaScript的方法实现，因为JavaScript是运行在客户端上，那么在进行输入验证的时候，如果输入不合法，则不会提交给服务器，并且直接提示客户输入有误。所以可以减少一次服务器访问，对用户友好性和性能提升很有作用。
 
-![](/img/3.5.png)
+![](img/3.5.png)
 
 图3.5  登录的处理结果
 
 登录页面输入Email和Password之后，点击（或回车）提交，若输入的Email格式不正确，则对用户给出提示信息。具体的输入校验错误的情况可参见图3.6所示情况1，用户的Email输入不完整的错误提示情况参见图3.7所示，用户的密码输入不完整的情况参见图3.8所示，登录逻辑验证不完整的情况参见图3.9所示。
 
-![](/img/3.6.png)
+![](img/3.6.png)
 
 图3.6  用户的Email输入不完整的错误提示情况
 
-![](/img/3.7.png)
+![](img/3.7.png)
 
 图3.7  用户的Email输入不完整的错误提示情况2
 
-![](/img/3.8.png)
+![](img/3.8.png)
 
 图3.8  用户的密码输入不完整的情况
 
 当用户的输入验证通过，即Email和Password符合要求是，然后用户输入的Email和Password发送到服务器中，进行登录验证，当服务器发现用户名与密码不匹配时，在页面上的提示信息。如果登录正确，则进入用户的个人主页index。
 
-![](/img/3.9.png)
+![](img/3.9.png)
 
 图3.9  用户的密码输入错误的情况
 
@@ -578,7 +566,7 @@ Struts2 在LinzhiOS系统中的作用概略图参见图3.10所示。
 
 在选课模块中，又分为课表排列模块和课程选择的对class页面操作的模块。
 
-![](/img/3.10.png)
+![](img/3.10.png)
 
 图3.10    Struts2 Action对应的不同结果
 
@@ -591,7 +579,7 @@ Struts2 在LinzhiOS系统中的作用概略图参见图3.10所示。
 
 先说成绩查询模块。最终在用户面前（或者说，在浏览器端）呈现的页面参见图3.11所示。
 
-![](/img/3.11.png)
+![](img/3.11.png)
 
 图3.11  成绩查询模块的效果图
 
@@ -610,7 +598,7 @@ Struts2 在LinzhiOS系统中的作用概略图参见图3.10所示。
 ```
  
 
-![](/img/3.12.png)
+![](img/3.12.png)
 
 图3.12 主页效果图
 
@@ -625,7 +613,7 @@ checkGradeJspAction.Java部分核心代码如下：
 
 
 List<Course> courseList =managerService.listAllCourseService(email);
-                
+               
          List<Integer> scoreList =managerService.listAllScore(email);
 
                 Map map = new HashMap();
@@ -672,7 +660,7 @@ List<Course> courseList =managerService.listAllCourseService(email);
 
     先说成绩查询模块。最终在用户面前（或者说，在浏览器端）呈现的页面。成绩查询模块的效果图参见图3.13。
 
-![]/img/3.13.png)
+![]img/3.13.png)
 
 图3.13 成绩查询模块的效果图
 
@@ -680,7 +668,7 @@ List<Course> courseList =managerService.listAllCourseService(email);
 
 在用户登录系统后，被定向到index.jsp页面，参见图3.14。
 
-![](/img/3.14.png)
+![](img/3.14.png)
 
 图3.14index页面
 
@@ -754,7 +742,7 @@ checkGradeJspAction.Java部分核心代码如下：
 
 接下来介绍的是选课模块，单击导航栏的选课系统。选课模块的效果呈现图参见图3.15。
 
-![](/img/3.15.png)
+![](img/3.15.png)
 
 图3.15 选课模块的效果呈现图
 
@@ -820,11 +808,11 @@ checkGradeJspAction.Java部分核心代码如下：
 
 首先需要使用Service为其提供的接口，来获取到对应学生的课程名称，上课时间，课程类型（是选修还是必修）等信息，并且需要他们之间的一一对应的关系。再然后，将其课程名称，上课时间，课程类型（是选修还是必修）封装到一个类中，这个类命名为ClassDetail，在将该类添加到classInfoList中，再然后，将classInfoList放到Session中，要想在JSP页面中读取到这些数据，必须将其设置到JSP的scope中，所以我将其设置到到Session中，然后在前端的JSP中，依然通过Struts2的标签库将其迭代的输出出来。到这里完成了第一阶段的呈现课程表的过程。参见图3.16，选课模块的课表。
 
-![](/img/3.16.png)
+![](img/3.16.png)
 
 图3.16  选课模块的课表
 
-![](/img/3.17.png)
+![](img/3.17.png)
 
 图3.17 class页面
 
@@ -847,7 +835,7 @@ Struts2 的代码：
     </action>
 ```
 
-![](/img/3.18.png)
+![](img/3.18.png)
 
 图3.18 在下拉框进行选课
 
@@ -922,7 +910,7 @@ Class页面的选课模块的部分核心代码如下：
                             "<button class='ui blue basic button' id=" +
 
         <**s:property **value="classTimeNum"/>+">" +"<s:property value="className"/>" + "</button> +"</a>");
-        }else{\*必修*\   
+        }else{\*必修*\  
            $unit.append("<s:property value="className"/>");
         } 
         </s:iterator>
@@ -956,7 +944,7 @@ Class页面的选课模块的部分核心代码如下：
 
             if($unit.text() =="") {
 
-                $unit.append("<a href='#' class='open-basic-ifr'>" +    "<button class='ui blue basic button' id=" + i + ">尚未选课</button>" +"</a>");  
+                $unit.append("<a href='#' class='open-basic-ifr'>" +    "<button class='ui blue basic button' id=" + i + ">尚未选课</button>" +"</a>"); 
                 }
       }
 ```
@@ -967,7 +955,7 @@ Class页面的选课模块的部分核心代码如下：
 
 当用户需要在使用完需要退出系统时，则需要将Session中的数据全部清楚，然后退出系统。点击更多的二级菜单，然后点击Signout，过程可参见图3.19所示。
 
-![](/img/3.19.png)
+![](img/3.19.png)
 
 图3.19  Signout的操作
 
@@ -1098,7 +1086,7 @@ ORM（即Object/Relation Mapping，对象/关系数据库映射）。ORM是一�
 
 当我们采用ORM框架之后，按照上面的讲解很容易理解我们的应用程序取而代之的是以面向对象的方式来操作持久化对象（例如增删改查等），将不再直接对底层的数据库进行操作，面向对象操作向底层的SQL操作转换的具体过程将有ORM框架完成。
 
-![](/img/4.1.png)
+![](img/4.1.png)
 
 图4.1  ORM映射
 
@@ -1116,7 +1104,7 @@ ORM基本映射有如下这几条映射关系：
 
 持久化类映射到一个Table。当删除实例、创建实例、修改属性通过持久化类来完成时。系统自动会转换为对这个表进行CRUD操作。这种映射关系参加图4.2。
 
-![](/img/4.2.png)
+![](img/4.2.png)
 
 图4.2  数据表映射类
 
@@ -1126,7 +1114,7 @@ ORM基本映射有如下这几条映射关系：
 
 持久化类会生成很多的实例，每个实例就对应数据表中的一行记录。当我们在应用中修改持久化类的某个实例时，ORM工具将会转换成对对应数据表中的特定行的操作。每个持久化对象对应数据表的一行记录。参见图4.3所示。
 
-![](/img/4.3.png)
+![](img/4.3.png)
 
 图4.3  数据表的行映射对象
 
@@ -1134,7 +1122,7 @@ ORM基本映射有如下这几条映射关系：
 
 当我们在应用中修改某个持久化对象的制定属性时（持久化数据映射到数据行），ORM将会转换成对对应表中指定数据行、指定列的操作。数据表列被映射到对象属性的示意图参见图4.4。
 
-![](/img/4.4.png)
+![](img/4.4.png)
 
 图4.4  数据表的列映射对象属性
 
@@ -1329,7 +1317,7 @@ Socre类的映射文件Score.hbm.xml：
 	    ```
 	    <class name="linzhi.bean.Score" table="S_C">
 
-	        <id name="id" column="scid" type="string"> 
+	        <id name="id" column="scid" type="string">
 	        <generator class="uuid"/></id>
 
 	        <property name="score" column="score" type="int"/>
@@ -1400,7 +1388,7 @@ DAO的接口定义参见图4.8所示。
 
 （4）更新Student，Course的信息：updateSCInfo();
 
-![](/img/4.8.png)
+![](img/4.8.png)
 
 图4.8  DAO层的接口定义
 
@@ -1414,7 +1402,7 @@ DAO的接口定义参见图4.8所示。
 	            transaction.commit();
 	        }catch (HibernateException e) {
 	            HibernateUtil.rollback(transaction);
-	        } 
+	        }
 	        return list; 
 	}
 	```
@@ -1450,7 +1438,7 @@ DAO的接口定义参见图4.8所示。
 
 	```
 	public void updateSCInfo(String email, String className, int classTimeNum, int classType) {
-	        try { 
+	        try {
 	        	transaction = session.beginTransaction();
 	            Student stu = (Student)session.createQuery("from Student s where s.email = ?").setString(0,email).uniqueResult();
 	            c = new Course(); c.setName(className);
@@ -1461,12 +1449,12 @@ DAO的接口定义参见图4.8所示。
 	            score.setClassType(classType);  \*1:必修  0 ：选修 not null*/
 
 	      		List listClassTimeNum =session.createQuery("select classTimeNum from Score").list();
-	      		boolean flag =false; 
+	      		boolean flag =false;
 	      		int hover = -1;               
 	            for (int i = 0; i < listClassTimeNum.size(); i++) {
-	                if (classTimeNum == (int)listClassTimeNum.get(i))  
+	                if (classTimeNum == (int)listClassTimeNum.get(i)) 
 	                	flag = true;
-	               		hover=i; 
+	               		hover=i;
 	               	}
 
 		            if (flag) {
@@ -1554,7 +1542,7 @@ student）的代码，作用是新建用户，将User对象通过映射转换之
 	        } finally {
 	            HibernateUtil.closeSession();
 	        }
-	        return student;    
+	        return student;   
 	}
 	```
 
@@ -1595,7 +1583,7 @@ Update函数的作用是在用户信息发生变化时，更新用户信息，�
 	                    	return true;
 	                    }
 	                 }
-	            } 
+	            }
 	       		return false;
 	         }
 	}
@@ -1621,7 +1609,7 @@ Update函数的作用是在用户信息发生变化时，更新用户信息，�
 	        } finally {
 	            HibernateUtil.closeSession();
 	        }
-	        
+	       
 	        return list;
 	}
 	```
@@ -1703,7 +1691,7 @@ Update函数的作用是在用户信息发生变化时，更新用户信息，�
 
 再往上一层，即是表现层了，在这一层，通过Action，将页面的表单当中的数据提取出来，然后Action将收集到的数据与Service层的操作进行交互，调用Service层为上层提供的接口，对表单上提交的数据进行处理，然后将结果返回给用户，并呈现在最终 的用户浏览器的页面上。
 
-![](/img/4.9.png)
+![](img/4.9.png)
 
 图4.9  Service层的接口设计
 
@@ -1739,7 +1727,7 @@ Update函数的作用是在用户信息发生变化时，更新用户信息，�
 
 Spring Framework是一个开源的Java/JavaEE全功能栈（full-stack）的应用程序框架，以Apache许可证形式发布，也有.NET平台上的移植版本，框架基于 Expert One-on-One JavaEE Design and Development（ISBN 0-7645-4385-7）一书中的代码，最初由 Rod Johnson 和 Juergen Hoeller等开发，pring Framework 提供了一个简易的开发方式，这种开发方式，将避免那些可能致使底层代码变得繁杂混乱的大量的属性文件和帮助类[16]。Spring的框架结构参见图5.1所示。
 
-![](/img/5.1.png)
+![](img/5.1.png)
 
 图5.1    Spring框架结构图
 
@@ -1777,7 +1765,7 @@ Spring 中包含的关键特性参见表5-1.
 
 这样做的好处是通过使用工厂类,外界可以从直接创建具体产品对象的尴尬局面摆脱出来,仅仅需要负责“消费”对象就可以了。而不必管这些对象究竟如何创建及如何组织的。明确了各自的职责和权利，有利于整个软件体系结构的优化。
 
-![](/img/5.2.png)
+![](img/5.2.png)
 
 图5.2  工厂模式的类图
 
@@ -1805,7 +1793,7 @@ Spring支持这两种AOP技术，在本论文主要讲SpringAOP，也就是通�
 
 Spring的两大关键特性，一个是上面提到的DI，依赖注入，另外一个是AOP，面向切面方法。面向切面的编程方法我们应该怎么理解呢？要理解AOP，我们首先来理解一下代理模式。
 
-![](/img/5.3.png)
+![](img/5.3.png)
 
 图5.3  代理模式
 
@@ -1825,7 +1813,7 @@ Spring的两大关键特性，一个是上面提到的DI，依赖注入，另外
 
 无论是一般的代理模式还是动态代理模式，都少不了这几种角色。
 
-![](/img/5.4.png)
+![](img/5.4.png)
 
 图5.4  一般的代理模式
 
@@ -1888,7 +1876,7 @@ ProxySubject是代理类，这个类中含有一个真实的被代理对象的�
 
 	        	realSubject.request();
 
-	        	postRequest(); 
+	        	postRequest();
 	        }
 
 	    private void preRequest(){
@@ -1918,7 +1906,7 @@ ProxySubject是代理类，这个类中含有一个真实的被代理对象的�
 
 通过该特性，我们可以在运行时加载，探知，使用编译期间完全未知的classes。即Java程序可以加载一个运行时才得知名称的class，获悉其完整构造（但不包括methods定义），并生成其对象实体，或对其fields设值、或唤起其methods。这种“看透class”的能力(the ability of the program toExamine itself) 被称为introspection;进一步说明，应用Java的Reflectin特性，我们可以在运行时判断任意一个对象所属的类；在运行时构造任意一个类的对象；在运行时判断任意一个类所具有的成员变量和方法；在运行时调用任意一个对象的方法[20]。这里面强调的是运行时行为。
 
-![](/img/5.5.png)
+![](img/5.5.png)
 
 图5.5  动态代理模式
 
@@ -1986,7 +1974,7 @@ Client是需要请求操作的用户，调用者的核心的实现代码：
 
 	      Subject subject =(Subject)Proxy.newProxyInstance(cls.getClassLoader(),cls.getInterfaces(),ds);
 
-	      subject.request();   
+	      subject.request();  
 	}
 	```
 
@@ -2136,7 +2124,7 @@ destroy-method="close";
 	        <props><propkey="hibernate.dialect">org.hibernate.dialect.MySQL57InnoDBDialect</prop>
 	     <prop key="hibernate.show_sql">true</prop>
 	            <prop key="hibernate.format_sql">true</prop>
-	   </props> 
+	   </props>
 	</property>
 	</bean>
 	```
@@ -2224,7 +2212,7 @@ Singleton，是GOF 23种经典的设计模式之一。在Spring中，所有未�
        private static Singleton singleton;
 
        public static Singleton getInstance(){
-          if(null == singleton){ 
+          if(null == singleton){
               singleton = new Singleton();
           }
           return singleton;
@@ -2254,7 +2242,7 @@ Singleton，是GOF 23种经典的设计模式之一。在Spring中，所有未�
 
 至此，我们将Spring和Struts整合，再将Spring与Hibernate整合。这里省去了很多具体的配置过程，因为这些过程是繁琐而且没什么技术含量的，有一定的JavaEE编程水平的人都能做到，而没有JavaEE编程经验的人来说，讲解起来是会有大量的冗余和机械性操作，没多大意义，所以这里省去了包括环境配置，服务器搭建，Struts2的核心基础jar包的导入，Hibernate的基础jar包的导入，Spring的核心基础jar包的导入，以及相关jar包的管理工作……至此，基本上整个系统基本整合完成了。我们从配置好的ApplicationContext.xml文件中很容易地可以导出LinzhiOS的整个系统的体系结构图。参见图5.6所示。
 
-![](/img/5.6.png)
+![](img/5.6.png)
 
 图5.6  LinzhiOS系统结构图
 
@@ -2267,75 +2255,75 @@ Singleton，是GOF 23种经典的设计模式之一。在Spring中，所有未�
 同时，生成LinzhiOS的整个目录结构参见图5.7
 
     ​```
-    
+
     ├─src
-    
+
     │  └─linzhi
-    
+
     │      ├─action
-    
+
     │      ├─bean
-    
+
     │      ├─DAO
-    
+
     │      │ ├─HibernateUtil
-    
+
     │      │ └─impl
-    
+
     │      ├─interceptor
-    
+
     │      └─service
-    
+
     │          └─impl
-    
+
     └─web
-    
+
        ├─assets
-    
+
        │  ├─brand
-    
+
        │  ├─css
-    
+
        │  │ └─src
-    
+
        │  ├─flash
-    
+
        │  ├─img
-    
+
        │  └─js
-    
+
        │      ├─src
-    
+
        │      └─vendor
-    
+
        ├─dist
-    
+
        │  ├─css
-    
+
        │  │ └─themes
-    
+
        │  │      ├─basic
-    
+
        │  │      │  └─assets
-    
+
        │  │      │      └─fonts
-    
+
        │  │      └─default
-    
+
        │  │          └─assets
-    
+
        │  │              ├─fonts
-    
+
        │  │              └─images
-    
+
        │  ├─fonts
-    
+
        │  ├─img
-    
+
        │  └─js
-    
+
        └─WEB-INF
-    
+
            └─lib
     ​```
 
@@ -2345,7 +2333,7 @@ Singleton，是GOF 23种经典的设计模式之一。在Spring中，所有未�
 
 以及相应的思维导图参见图5.8
 
-![](/img/5.8.png)
+![](img/5.8.png)
 
 图5.8  LinzhiOS系统结构思维导图
 
@@ -2432,13 +2420,13 @@ Singleton，是GOF 23种经典的设计模式之一。在Spring中，所有未�
 
 同上面的输入验证一样，通过减少一次后台的迂回，来提高系统的性能。在选课逻辑里面：当从class页面选完课程之后，传统的做法是将其保存到数据库中，然后在返回到chooseClass页面的时候，再从数据库中取出数据。这个过程中则两次连接数据库，比较浪费时间。无缓存系统的选课系统的顺序图参见图6.1所示。
 
-![](/img/6.1.png)
+![](img/6.1.png)
 
 图6.1  无缓存系统的选课系统的顺序图
 
 改进之处，在class中选课时更新的数据以及需要新增加的数据并不直接存入到数据库中，而是先将数据缓存在Session中，用一个ArrayList来维护。然后在返回到chooseClass页面时，在chooseClass页面需要用到数据时，不是到数据库中去取，而是在Session中缓存中取数据，这样真个操作就只需要一次数据库存取操作。很大程度上提高性能。具体的时序图参见图6.2所示。
 
-![](/img/6.2.png)
+![](img/6.2.png)
 
 图6.2  有缓存系统的选课过程的顺序图
 
@@ -2536,7 +2524,7 @@ chooseClass页面的代码：
 	```
 	<diskStore path="java.io.tmpdir"/>
 
-	<cache name="sampleCache1" 
+	<cache name="sampleCache1"
 		   maxElementsInMemory="10000"
 	       eternal="false"
 	       timeToIdleSeconds="300"

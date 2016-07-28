@@ -1,13 +1,4 @@
----
-layout: post
-title: "CSS: 水平居中与垂直居中"
----
-
-
-
-
-
-# CSS: 水平居中与垂直居中
+## CSS: 水平居中与垂直居中
 
 
 
@@ -317,7 +308,7 @@ demo(这个demo里面只设置了一个flex子元素)
 	background: #FF3;
 	height: 400px;
 	display: flex;
-	flex-direction: row; 
+	flex-direction: row;
 	/*flex-direction: column;*/
 
 	align-items: center;/*1*/

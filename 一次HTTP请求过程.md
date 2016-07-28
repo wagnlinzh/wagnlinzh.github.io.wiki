@@ -1,7 +1,5 @@
----
-layout: post
-title: "Web前端: 一次HTTP请求过程"
----
+## Web前端: 一次HTTP请求过程
+
 
 
 
@@ -35,7 +33,7 @@ Notes:chrome://net-internals/#dns中查询
 
 ​		- 最终浏览器拿到了www.npmjs.com对应的IP地址
 
-​	
+​
 
 5.建立TCP/IP连接
 

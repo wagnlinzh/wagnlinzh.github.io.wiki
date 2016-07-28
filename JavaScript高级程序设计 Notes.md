@@ -1,10 +1,10 @@
----
+```
 layout: post
 title: "JavaScript高级程序设计 Notes (对象创建和继承)"
----
+```
 
 
-### JavaScript高级程序设计 Notes
+## JavaScript高级程序设计 Notes
 
 ECMAScript中的构造函数可用来创建特定类型的对象。像Object和Array这样的原生的构造函数,在运行时会自动出现在执行环境中.此外,也可以定义自定义对象类型的属性和方法.
 
@@ -126,7 +126,7 @@ ECMAScript中的构造函数可用来创建特定类型的对象。像Object和A
 
 	```
 	function Person() {
-			
+
 	}
 
 	//初始化
@@ -214,7 +214,7 @@ Notes:这么做是有坑的。此时的contructor属性不在指向Person了.每
 	}
 
 	Person.prototype={
-		
+
 		constructor: Person,
 
 		name:"wanglin",
@@ -244,7 +244,7 @@ Notes:这么做是有坑的。此时的contructor属性不在指向Person了.每
 	}
 
 	Person.prototype={
-		
+
 		constructor: Person,
 
 		name:"wanglin",
@@ -411,7 +411,7 @@ Notes:这么做是有坑的。此时的contructor属性不在指向Person了.每
 	person1.sayName();
 
 
-	//区别于寄生构造函数模式, 
+	//区别于寄生构造函数模式,
 
 	```
 

@@ -1,7 +1,4 @@
----
-layout: post
-title:  "typora"
----
+
 
 # typora
 
@@ -9,7 +6,7 @@ title:  "typora"
 
 
 
-![image](/img/typora.png)
+![image](img/typora.png)
 
 
 

@@ -1,13 +1,5 @@
----
-layout: post
-title: "Web前端: Ajax Notes"
----
 
-
-
-<hr />
-
-# Ajax Notes
+## Ajax Notes
 
 
 
@@ -53,7 +45,7 @@ Get请求:
 
 - 对所发送信息的数量也有限制,一般在2000个字符以内.
 
-Notes：GET请求是 幂等 
+Notes：GET请求是 幂等
 
 
 
@@ -175,7 +167,7 @@ javascript出于安全方面的考虑，不允许跨域调用其他页面的对�
    比如在北京的web服务器的后台(www.beijing.com/proxy-shanghaiservice.php)来调用上海服务器(www.shanghai.com/services.php)的服务，然后再把访问结果返回给前端，这样前端调用北京同域名的服务就和调用上海的服务效果相同了。
    ​
 2. **JSONP(只支持GET请求)：**
-   
+
        ```
        <script src="http://www.bbb.com/jsonp.js"></script>
        在www.aaa.com页面中
@@ -262,16 +254,16 @@ JavaScript原生版实现demo,这里只给出了ajax需要部分的代码,后端
 ```javascript
 
 <script>
-	document.getElementById("search").onclick = function() { 
+	document.getElementById("search").onclick = function() {
 	var request = new XMLHttpRequest();
 	request.open("GET", "serverjson.php?number=" + 	document.getElementById("keyword").value);
 	request.send();
-	
+
     request.onreadystatechange = function() {
 	if (request.readyState===4) {
-		if (request.status===200) { 
+		if (request.status===200) {
 			var data = JSON.parse(request.responseText);
-			if (data.success) { 
+			if (data.success) {
 				document.getElementById("searchResult").innerHTML = data.msg;
 			} else {
 				document.getElementById("searchResult").innerHTML = "出现错误：" + data.msg;
@@ -279,24 +271,24 @@ JavaScript原生版实现demo,这里只给出了ajax需要部分的代码,后端
 		} else {
 			alert("发生错误：" + request.status);
 		}
-	} 
+	}
 	}
 
 	}
-document.getElementById("save").onclick = function() { 
+document.getElementById("save").onclick = function() {
 	var request = new XMLHttpRequest();
 	request.open("POST", "serverjson.php");
-	var data = "name=" + document.getElementById("staffName").value 
-	                  + "&number=" + document.getElementById("staffNumber").value 
-	                  + "&sex=" + document.getElementById("staffSex").value 
+	var data = "name=" + document.getElementById("staffName").value
+	                  + "&number=" + document.getElementById("staffNumber").value
+	                  + "&sex=" + document.getElementById("staffSex").value
 	                  + "&job=" + document.getElementById("staffJob").value;
 	request.setRequestHeader("Content-type","application/x-www-form-urlencoded");
 	request.send(data);
 	request.onreadystatechange = function() {
 		if (request.readyState===4) {
-			if (request.status===200) { 
+			if (request.status===200) {
 				var data = JSON.parse(request.responseText);
-				if (data.success) { 
+				if (data.success) {
 					document.getElementById("createResult").innerHTML = data.msg;
 				} else {
 					document.getElementById("createResult").innerHTML = "出现错误：" + data.msg;
@@ -304,7 +296,7 @@ document.getElementById("save").onclick = function() {
 			} else {
 				alert("发生错误：" + request.status);
 			}
-		} 
+		}
 	}
 }
 </script>
@@ -318,13 +310,13 @@ document.getElementById("save").onclick = function() {
 
 jQuery版的实现
 
-jQuery中封装了request.setRequestHeader("Content-type"... 故不需要额外添加句代码 
+jQuery中封装了request.setRequestHeader("Content-type"... 故不需要额外添加句代码
 
 ```
 	<script>
 	$(document).ready(function(){
-	$("#search").click(function(){ 
-		$.ajax({ 
+	$("#search").click(function(){
+		$.ajax({
 		    type: "GET", 	
 			url: "http://127.0.0.1:8000/ajaxdemo/serverjsonp.php?number=" + $("#keyword").val(),
 			dataType: "jsonp",
@@ -342,19 +334,19 @@ jQuery中封装了request.setRequestHeader("Content-type"... 故不需要额外�
 		});
 	});
 
-	$("#save").click(function(){ 
-		$.ajax({ 
+	$("#save").click(function(){
+		$.ajax({
 		    type: "POST", 	
 			url: "http://127.0.0.1:8000/ajaxdemo/serverjsonp.php",
 			data: {
-				name: $("#staffName").val(), 
-				number: $("#staffNumber").val(), 
-				sex: $("#staffSex").val(), 
+				name: $("#staffName").val(),
+				number: $("#staffNumber").val(),
+				sex: $("#staffSex").val(),
 				job: $("#staffJob").val()
 			},
 			dataType: "json",
 			success: function(data){
-				if (data.success) { 
+				if (data.success) {
 					$("#createResult").html(data.msg);
 				} else {
 					$("#createResult").html("出现错误：" + data.msg);

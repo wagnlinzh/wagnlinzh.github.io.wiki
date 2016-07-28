@@ -1,11 +1,4 @@
----
-layout : post
-title : "大数据时代 Notes"
----
-
-
-
-### 大数据时代 
+### 大数据时代 Notes
 
 
 
