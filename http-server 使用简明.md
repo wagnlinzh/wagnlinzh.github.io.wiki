@@ -1,5 +1,11 @@
 # http-server 使用简明
 
+安装
+
+```
+npm i http-server -g
+```
+
 
 
 http-server服务器只能解析以`.html`后缀的文件. 不能处理shtml的文件,这点请注意.
