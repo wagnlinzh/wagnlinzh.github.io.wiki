@@ -16,9 +16,10 @@ npm install -g browser-sync
 
 
 
+
 使用:  在项目的文件夹下 右键-> `git bash` ->  
 
-
+ 
 ```
 browser-sync start --server --files "css/*.css, *.html"
 

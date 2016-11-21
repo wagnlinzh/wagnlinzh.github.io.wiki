@@ -17,7 +17,7 @@ title: "JavaScript 基础算法"
 
 解析url
 
-```
+```javascript
 function queryString(url){
 	if( url.indexOf('?') > -1 ){
 		var arr = url.split('?');											//split 将url分割为两项.以'http://baidu.com?a=b&c=d;'为例,即["http://baidu.com", "a=b&c=d;"]
@@ -62,7 +62,7 @@ console.log(JSON.stringify(getQueryString(url)));
 
 为Array原型中添加一个去重的操作
 
-```
+```javascript
 
 
 // way1
@@ -111,7 +111,6 @@ Array.prototype.uniqiue=function(arr){
 
   return arrTemp;
 }
-
 ```
 
 
@@ -135,7 +134,7 @@ Array.prototype.uniqiue=function(arr){
 
 ### insertAfter
 
-```
+```javascript
 function insertAfter(newEl,targetNode){//在目标节点的后面插入节点
 	var parentNode=targetNode.parentNode;
 	if (parentNode.lashChild==targetNode) {
@@ -152,7 +151,7 @@ function insertAfter(newEl,targetNode){//在目标节点的后面插入节点
 
 ### sort
 
-```
+```javascript
 function sortNmu(a,b) {
 	return a-b;
 }
@@ -170,7 +169,7 @@ myarr.sort(sortNmu);
 
 求sum(),参数的长度无限制
 
-```
+```javascript
 /*
 // Should equal 15
 sum(1, 2, 3, 4, 5);
@@ -191,7 +190,6 @@ function sum() {
 
     return nResult.toFixed(3) * 1000 / 1000;
 }
-
 ```
 
 这好像也是阿里某年的一道笔试题. 这道题我觉得有意思的地方在于对于各种异常输入情况的处理,以及对结果的处理.另外对于js基础部分是对arguments 的了解.
@@ -202,7 +200,7 @@ function sum() {
 
 ###　正则匹配
 
-```
+```javascript
 /^(\w+[_|\.|\_]?)*(\w)+@(\w+[_|\.|\_])*(\w)+\.[a-zA-z]{2,4}$/.test("wanglinzhizhi@hotmail.com");
 ```
 
